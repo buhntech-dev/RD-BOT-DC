@@ -42,7 +42,7 @@ function panel() {
 
 client.once("ready", async () => {
   console.log(`RD-Bot online: ${client.user.tag}`);
-  const commands = [new SlashCommandBuilder().setName("dinst").setDescription("Öffnet das Rettungsdienst-Dienstpanel")].map(x => x.toJSON());
+  const commands = [new SlashCommandBuilder().setName("dienst").setDescription("Öffnet das Rettungsdienst-Dienstpanel")].map(x => x.toJSON());
   try {
     const rest = new REST({ version: "10" }).setToken(TOKEN);
     if (GUILD_ID) await rest.put(Routes.applicationGuildCommands(CLIENT_ID || client.user.id, GUILD_ID), { body: commands });
@@ -51,7 +51,7 @@ client.once("ready", async () => {
 });
 
 client.on("interactionCreate", async interaction => {
-  if (interaction.isChatInputCommand() && interaction.commandName === "dinst") {
+  if (interaction.isChatInputCommand() && interaction.commandName === "dienst") {
     return interaction.reply({ ...panel(), ephemeral: true });
   }
   if (interaction.isButton() && interaction.customId === "rd:duty:start") {
